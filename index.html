@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pet Lovers – Tu veterinaria de confianza</title>
+  <style>
+    :root{
+      --accent:#00a6c2;
+      --dark:#04263a;
+      --muted:#556;
+      --bg:#eaf8fb;
+      --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial, Helvetica, sans-serif;background:var(--bg);color:var(--dark);}
+    /* Header */
+    header{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,0.08);position:sticky;top:0;z-index:40}
+    .container{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:72px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:56px;height:56px;object-fit:cover;border-radius:10px}
+    .brand .title{font-weight:700;font-size:1.15rem}
+    nav ul{display:flex;gap:16px;list-style:none;padding:0;margin:0}
+    nav a{text-decoration:none;color:var(--dark);padding:8px 10px;border-radius:8px;font-weight:600}
+    nav a:hover{background:rgba(0,166,194,0.08)}
+    /* Hamburger */
+    .hamb{display:none;border:0;background:transparent;font-size:1.4rem;padding:8px}
+    /* Banner (imagen de fondo) */
+    .hero{
+      margin:20px auto 0;
+      max-width:1100px;
+      border-radius:14px;
+      overflow:hidden;
+      position:relative;
+      height:380px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+    }
+    .hero::before{
+      content:'';
+      position:absolute;inset:0;
+      background:linear-gradient(0deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15));
+      z-index:1;
+    }
+    .hero .bg{
+      position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;
+    }
+    .hero .content{position:relative;z-index:2;text-align:center;padding:0 20px}
+    .hero h1{margin:0;font-size:2rem;line-height:1.05}
+    .hero p{margin:10px 0 0;font-size:1rem;opacity:0.95}
+    /* Card sections */
+    .main{max-width:1100px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 22px rgba(2,6,23,0.04)}
+    /* Video responsive */
+    .video-wrap{position:relative;padding-bottom:56.25%;height:0;border-radius:12px;overflow:hidden}
+    .video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+    /* Map */
+    .map-wrap iframe{width:100%;height:260px;border:0;border-radius:10px}
+    footer{max-width:1100px;margin:28px auto;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:transparent}
+    footer .left{color:var(--muted)}
+    footer .social a{text-decoration:none;margin-left:10px;color:var(--accent);font-weight:700}
+    /* Responsive */
+    @media(max-width:920px){
+      .main{grid-template-columns:1fr}
+      nav ul{display:none}
+      .hamb{display:inline-flex}
+      .mobile-nav{display:none;background:var(--card);padding:12px;border-bottom:1px solid rgba(0,0,0,0.04)}
+      .mobile-nav.open{display:block}
+      .hero{height:300px}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="brand">
+        <!-- logo: photo1.jpg -->
+        <img src="photo1.jpg" alt="Pet Lovers - logo (patita)">
+        <div>
+          <div class="title">Pet Lovers</div>
+          <div style="font-size:0.85rem;color:var(--muted)">Tu veterinaria de confianza</div>
+        </div>
+      </div>
+
+      <nav aria-label="Menu principal">
+        <button class="hamb" id="hambBtn" aria-expanded="false" aria-controls="mainNav">☰</button>
+        <ul id="mainNav">
+          <li><a href="#inicio">INICIO</a></li>
+          <li><a href="#servicios">SERVICIOS</a></li>
+          <li><a href="#citas">CITAS</a></li>
+          <li><a href="#contacto">CONTACTO</a></li>
+        </ul>
+      </nav>
+    </div>
+    <!-- mobile menu -->
+    <div class="mobile-nav" id="mobileNav"></div>
+  </header>
+
+  <!-- Banner con imagen de fondo (photo2.jpg) -->
+  <section class="hero" id="inicio" aria-label="Banner principal">
+    <div class="bg" style="background-image:url('photo2.jpg')"></div>
+    <div class="content">
+      <h1>Comprometidos con su bienestar</h1>
+      <p>Atención médica y amorosa para tus mascotas</p>
+    </div>
+  </section>
+
+  <!-- Contenido principal -->
+  <main class="main">
+    <section class="card">
+      <h2 id="servicios">Quiénes somos</h2>
+      <p>Pet Lovers es una clínica veterinaria dedicada al cuidado integral de perros y gatos. Contamos con profesionales capacitados, instalaciones limpias y servicio humano.</p>
+
+      <h3>Servicios</h3>
+      <ul>
+        <li>Consultas generales y especializadas</li>
+        <li>Vacunación y desparasitación</li>
+        <li>Cirugía y emergencias</li>
+        <li>Peluquería</li>
+      </ul>
+
+      <h3>Misión</h3>
+      <p>Brindar atención veterinaria de calidad, centrada en el bienestar animal y la educación a sus propietarios.</p>
+
+      <h3>Visión</h3>
+      <p>Ser la clínica de referencia en la comunidad por nuestra excelencia y compromiso.</p>
+
+      <h3 style="margin-top:18px">Video informativo</h3>
+      <div class="video-wrap" aria-label="Video de YouTube">
+        <!-- Video responsive (ID: LZ9AKsUCcTI) -->
+        <iframe
+          src="https://www.youtube.com/embed/LZ9AKsUCcTI"
+          title="Consejos para cuidar a tus mascotas"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h3>Agenda una cita</h3>
+      <form id="citaForm" onsubmit="event.preventDefault(); alert('Gracias, solicitud enviada'); this.reset();">
+        <label for="nombre">Nombre</label><br>
+        <input id="nombre" name="nombre" required style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef1;margin-top:6px"><br><br>
+        <label for="correo">Correo</label><br>
+        <input id="correo" name="correo" type="email" required style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef1;margin-top:6px"><br><br>
+        <label for="serv">Servicio</label><br>
+        <select id="serv" style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef1;margin-top:6px">
+          <option>Consulta general</option>
+          <option>Vacunación</option>
+          <option>Peluquería</option>
+          <option>Urgencias</option>
+        </select><br><br>
+        <button type="submit" style="background:var(--accent);color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer">Solicitar cita</button>
+      </form>
+
+      <h3 style="margin-top:18px">Ubicación</h3>
+      <div class="map-wrap" aria-label="Mapa de la veterinaria">
+        <!-- Mapa: ajusta la query a tu dirección si lo deseas -->
+        <iframe src="https://www.google.com/maps?q=Pet+Lovers+Veterinaria+Lima&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </aside>
+  </main>
+  <section class="card" id="fuentes" style="margin-top:20px;">
+  <h3>Fuentes de información (Normas APA)</h3>
+  <ul style="padding-left:20px; line-height:1.6;">
+    <li>YouTube. (2023). <i>Consejos veterinarios para cuidar a tus mascotas</i> [Video]. YouTube. https://www.youtube.com/watch?v=LZ9AKsUCcTI</li>
+    <li>Google Maps. (2024). <i>Pet Lovers Veterinaria</i>. Recuperado de https://www.google.com/maps</li>
+    <li>Freepik. (2024). <i>Icono de huella de perro</i> [Imagen]. https://www.freepik.com</li>
+    <li>Pixabay. (2024). <i>Imagen de banner con mascotas</i> [Fotografía]. https://pixabay.com</li>
+  </ul>
+</section>  
+
+  <footer id="contacto">
+    <div class="container" style="height:auto;align-items:center;justify-content:space-between">
+      <div class="left">
+        <strong>Pet Lovers</strong> · Av. Ejemplo 123, Lima <br>
+        <small style="color:var(--muted)">Tel: (01) 234-5678 · correo@petlovers.com</small>
+      </div>
+      <div style="text-align:right">
+        <span style="color:var(--muted)">© <span id="yr"></span> Pet Lovers. Todos los derechos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // set year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // mobile menu toggle
+  const hamb = document.getElementById('hambBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  hamb.addEventListener('click', () => {
+    const open = hamb.getAttribute('aria-expanded') === 'true';
+    hamb.setAttribute('aria-expanded', String(!open));
+    if(!open){
+      mobileNav.innerHTML = '<div style=\"padding:12px 16px\"><a href=\"#inicio\" style=\"display:block;padding:8px 0\">INICIO</a><a href=\"#servicios\" style=\"display:block;padding:8px 0\">SERVICIOS</a><a href=\"#citas\" style=\"display:block;padding:8px 0\">CITAS</a><a href=\"#contacto\" style=\"display:block;padding:8px 0\">CONTACTO</a></div>';
+      mobileNav.classList.add('open');
+    } else {
+      mobileNav.classList.remove('open');
+      mobileNav.innerHTML = '';
+    }
+  });
+</script>
+
+</body>
+</html>
